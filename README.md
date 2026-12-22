@@ -1,6 +1,7 @@
 # Principal Component Analysis on the Wine Dataset
 
 Assignment 2 for CS F320 (Foundations of Data Science), BITS Pilani.
+By Abhiram Putta, Tarun Teja Uppuluri and Shriyans Pillutla.
 
 The project builds PCA from scratch and uses it to study a small wine dataset: 13 chemical measurements per wine, three classes, 124 training samples and 54 test samples. It looks at how many components are worth keeping, how much the preprocessing matters, and whether PCA or feature selection gives a classifier better inputs.
 
