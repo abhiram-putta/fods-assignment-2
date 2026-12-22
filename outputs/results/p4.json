@@ -1,0 +1,186 @@
+{
+  "baseline": 0.9814814814814815,
+  "rows": [
+    {
+      "k": 1,
+      "PCA": 0.8703703703703703,
+      "Filter": 0.8518518518518519,
+      "Wrapper": 0.8518518518518519,
+      "sfs_matches_sklearn": true
+    },
+    {
+      "k": 2,
+      "PCA": 0.9444444444444444,
+      "Filter": 0.9074074074074074,
+      "Wrapper": 0.8888888888888888,
+      "sfs_matches_sklearn": true
+    },
+    {
+      "k": 3,
+      "PCA": 0.9814814814814815,
+      "Filter": 0.9074074074074074,
+      "Wrapper": 0.8703703703703703,
+      "sfs_matches_sklearn": true
+    },
+    {
+      "k": 5,
+      "PCA": 1.0,
+      "Filter": 0.9814814814814815,
+      "Wrapper": 0.9074074074074074,
+      "sfs_matches_sklearn": true
+    },
+    {
+      "k": 8,
+      "PCA": 0.9814814814814815,
+      "Filter": 0.9814814814814815,
+      "Wrapper": 0.9629629629629629,
+      "sfs_matches_sklearn": true
+    }
+  ],
+  "F": [
+    100.3464424982178,
+    22.582802023957722,
+    11.57604656885745,
+    26.052781367483803,
+    7.112365998810686,
+    59.25580256043073,
+    187.68577711289754,
+    17.90529308195812,
+    19.979866415097337,
+    83.97929742385698,
+    72.26729691759087,
+    126.61911650894137,
+    149.43352927869108
+  ],
+  "f_rank": [
+    "flavanoids",
+    "proline",
+    "od280/od315_of_diluted_wines",
+    "alcohol",
+    "color_intensity",
+    "hue",
+    "total_phenols",
+    "alcalinity_of_ash",
+    "malic_acid",
+    "proanthocyanins",
+    "nonflavanoid_phenols",
+    "ash",
+    "magnesium"
+  ],
+  "sfs_order": [
+    "flavanoids",
+    "alcohol",
+    "alcalinity_of_ash",
+    "proanthocyanins",
+    "magnesium",
+    "ash",
+    "hue",
+    "proline"
+  ],
+  "sfs_cv": [
+    0.7666666666666667,
+    0.9356666666666668,
+    0.9516666666666665,
+    0.9596666666666666,
+    0.9596666666666666,
+    0.968,
+    0.984,
+    1.0
+  ],
+  "sets": {
+    "1": {
+      "filter": [
+        "flavanoids"
+      ],
+      "wrapper": [
+        "flavanoids"
+      ],
+      "shared": [
+        "flavanoids"
+      ]
+    },
+    "2": {
+      "filter": [
+        "flavanoids",
+        "proline"
+      ],
+      "wrapper": [
+        "alcohol",
+        "flavanoids"
+      ],
+      "shared": [
+        "flavanoids"
+      ]
+    },
+    "3": {
+      "filter": [
+        "flavanoids",
+        "od280/od315_of_diluted_wines",
+        "proline"
+      ],
+      "wrapper": [
+        "alcohol",
+        "alcalinity_of_ash",
+        "flavanoids"
+      ],
+      "shared": [
+        "flavanoids"
+      ]
+    },
+    "5": {
+      "filter": [
+        "alcohol",
+        "flavanoids",
+        "color_intensity",
+        "od280/od315_of_diluted_wines",
+        "proline"
+      ],
+      "wrapper": [
+        "alcohol",
+        "alcalinity_of_ash",
+        "magnesium",
+        "flavanoids",
+        "proanthocyanins"
+      ],
+      "shared": [
+        "alcohol",
+        "flavanoids"
+      ]
+    },
+    "8": {
+      "filter": [
+        "alcohol",
+        "alcalinity_of_ash",
+        "total_phenols",
+        "flavanoids",
+        "color_intensity",
+        "hue",
+        "od280/od315_of_diluted_wines",
+        "proline"
+      ],
+      "wrapper": [
+        "alcohol",
+        "ash",
+        "alcalinity_of_ash",
+        "magnesium",
+        "flavanoids",
+        "proanthocyanins",
+        "hue",
+        "proline"
+      ],
+      "shared": [
+        "alcohol",
+        "alcalinity_of_ash",
+        "flavanoids",
+        "hue",
+        "proline"
+      ]
+    }
+  },
+  "smallest": {
+    "PCA": 3,
+    "Filter": 5,
+    "Wrapper": 8
+  },
+  "n_test": 54
+}

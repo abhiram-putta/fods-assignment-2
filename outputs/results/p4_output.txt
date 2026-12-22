@@ -1,0 +1,48 @@
+=== P4: PCA vs feature selection (logistic regression) ===
+
+Baseline (all 13 standardised features) test accuracy = 0.9815  (53/54)
+Threshold baseline - 1/54 = 0.9630
+
+  k   (A) PCA  (B) Filter  (C) Wrapper   SFS==sklearn
+  1    0.8704      0.8519       0.8519   True
+  2    0.9444      0.9074       0.8889   True
+  3    0.9815      0.9074       0.8704   True
+  5    1.0000      0.9815       0.9074   True
+  8    0.9815      0.9815       0.9630   True
+
+Smallest k within one test sample of baseline: PCA: 3, Filter: 5, Wrapper: 8
+
+F-score ranking (best first):
+   1. flavanoids                     F = 187.6858
+   2. proline                        F = 149.4335
+   3. od280/od315_of_diluted_wines   F = 126.6191
+   4. alcohol                        F = 100.3464
+   5. color_intensity                F = 83.9793
+   6. hue                            F = 72.2673
+   7. total_phenols                  F = 59.2558
+   8. alcalinity_of_ash              F = 26.0528
+   9. malic_acid                     F = 22.5828
+  10. proanthocyanins                F = 19.9799
+  11. nonflavanoid_phenols           F = 17.9053
+  12. ash                            F = 11.5760
+  13. magnesium                      F = 7.1124
+
+SFS order of selection (mean 5-fold CV accuracy after adding):
+  1. flavanoids                     CV acc = 0.7667
+  2. alcohol                        CV acc = 0.9357
+  3. alcalinity_of_ash              CV acc = 0.9517
+  4. proanthocyanins                CV acc = 0.9597
+  5. magnesium                      CV acc = 0.9597
+  6. ash                            CV acc = 0.9680
+  7. hue                            CV acc = 0.9840
+  8. proline                        CV acc = 1.0000
+
+k = 3:
+  (B) Filter : flavanoids, od280/od315_of_diluted_wines, proline
+  (C) Wrapper: alcohol, alcalinity_of_ash, flavanoids
+  shared (1): flavanoids
+
+k = 8:
+  (B) Filter : alcohol, alcalinity_of_ash, total_phenols, flavanoids, color_intensity, hue, od280/od315_of_diluted_wines, proline
+  (C) Wrapper: alcohol, ash, alcalinity_of_ash, magnesium, flavanoids, proanthocyanins, hue, proline
+  shared (5): alcohol, alcalinity_of_ash, flavanoids, hue, proline

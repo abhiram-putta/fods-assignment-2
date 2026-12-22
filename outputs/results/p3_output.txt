@@ -1,0 +1,11 @@
+=== P3: Effect of preprocessing ===
+
+variant       r1      r2   r1+r2  top |loading| PC1              5-NN acc
+V1        0.9978  0.0021  0.9998  proline                          0.7222  (39/54)
+V2        0.4271  0.1841  0.6113  flavanoids                       0.9815  (53/54)
+V3        0.3573  0.1921  0.5494  flavanoids                       0.9444  (51/54)
+
+V1: three features with largest raw sample variance (ddof=1):
+  proline                        s^2 = 94906.7109   (share of tr(S) = 0.9973)
+  magnesium                      s^2 = 232.0715   (share of tr(S) = 0.0024)
+  alcalinity_of_ash              s^2 = 11.4713   (share of tr(S) = 0.0001)

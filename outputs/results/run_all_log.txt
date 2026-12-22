@@ -1,0 +1,128 @@
+=== P1: PCA from first principles (standardised training data, N = 124) ===
+
+lambda_1 = 4.6450
+lambda_2 = 2.4972
+lambda_3 = 1.4309
+lambda_4 = 0.9426
+lambda_5 = 0.9065
+lambda_6 = 0.6944
+lambda_7 = 0.5922
+lambda_8 = 0.3140
+lambda_9 = 0.2653
+lambda_10 = 0.2570
+lambda_11 = 0.2191
+lambda_12 = 0.1413
+lambda_13 = 0.0947
+
+||U^T U - I||_F         = 3.1e-15
+|tr(S) - sum_j lambda_j| = 0.0e+00
+tr(S)                    = 13.0000
+
+Verification vs sklearn.decomposition.PCA(n_components=13, svd_solver='full'):
+  max |lambda - explained_variance_|  = 3.1e-15  -> agree: True
+  max |U - components_^T| (signs fixed) = 2.2e-14  -> agree: True
+
+Loadings of u1 and u2:
+  feature                              u1       u2
+  alcohol                          0.1576   0.4941
+  malic_acid                      -0.2524   0.1671
+  ash                             -0.0166   0.3358
+  alcalinity_of_ash               -0.2351  -0.0230
+  magnesium                        0.1429   0.2817
+  total_phenols                    0.3899   0.0716
+  flavanoids                       0.4260   0.0057
+  nonflavanoid_phenols            -0.2868   0.0486
+  proanthocyanins                  0.3086   0.0059
+  color_intensity                 -0.0889   0.5263
+  hue                              0.3012  -0.2840
+  od280/od315_of_diluted_wines     0.3778  -0.1814
+  proline                          0.2884   0.3703
+Top-3 |loading| on PC1: flavanoids, total_phenols, od280/od315_of_diluted_wines
+Top-3 |loading| on PC2: color_intensity, alcohol, proline
+
+=== P2: Variance captured vs number of components ===
+
+k_elbow (max k with r_k >= 0.10) = 3   (R(k_elbow) = 0.6595)
+k_0.80 = 5
+k_0.90 = 7
+k_0.95 = 10
+Kaiser (lambda_j > tr(S)/D = 1.0000): 3 components
+max_k |J_train(k) - sum_(j>k) lambda_j| = 1.8e-15  -> agree: True
+J_test non-increasing in k: True
+
+  k       r_k      R(k)   J_train    J_test
+  1    0.3573    0.3573    8.3550    8.5455
+  2    0.1921    0.5494    5.8578    6.1120
+  3    0.1101    0.6595    4.4270    4.5980
+  4    0.0725    0.7320    3.4844    3.8979
+  5    0.0697    0.8017    2.5779    3.0326
+  6    0.0534    0.8551    1.8835    2.4541
+  7    0.0456    0.9007    1.2913    1.8367
+  8    0.0242    0.9248    0.9773    1.3861
+  9    0.0204    0.9452    0.7120    1.0353
+ 10    0.0198    0.9650    0.4550    0.7532
+ 11    0.0169    0.9819    0.2359    0.4497
+ 12    0.0109    0.9927    0.0947    0.1726
+ 13    0.0073    1.0000    0.0000    0.0000
+
+=== P3: Effect of preprocessing ===
+
+variant       r1      r2   r1+r2  top |loading| PC1              5-NN acc
+V1        0.9978  0.0021  0.9998  proline                          0.7222  (39/54)
+V2        0.4271  0.1841  0.6113  flavanoids                       0.9815  (53/54)
+V3        0.3573  0.1921  0.5494  flavanoids                       0.9444  (51/54)
+
+V1: three features with largest raw sample variance (ddof=1):
+  proline                        s^2 = 94906.7109   (share of tr(S) = 0.9973)
+  magnesium                      s^2 = 232.0715   (share of tr(S) = 0.0024)
+  alcalinity_of_ash              s^2 = 11.4713   (share of tr(S) = 0.0001)
+
+=== P4: PCA vs feature selection (logistic regression) ===
+
+Baseline (all 13 standardised features) test accuracy = 0.9815  (53/54)
+Threshold baseline - 1/54 = 0.9630
+
+  k   (A) PCA  (B) Filter  (C) Wrapper   SFS==sklearn
+  1    0.8704      0.8519       0.8519   True
+  2    0.9444      0.9074       0.8889   True
+  3    0.9815      0.9074       0.8704   True
+  5    1.0000      0.9815       0.9074   True
+  8    0.9815      0.9815       0.9630   True
+
+Smallest k within one test sample of baseline: PCA: 3, Filter: 5, Wrapper: 8
+
+F-score ranking (best first):
+   1. flavanoids                     F = 187.6858
+   2. proline                        F = 149.4335
+   3. od280/od315_of_diluted_wines   F = 126.6191
+   4. alcohol                        F = 100.3464
+   5. color_intensity                F = 83.9793
+   6. hue                            F = 72.2673
+   7. total_phenols                  F = 59.2558
+   8. alcalinity_of_ash              F = 26.0528
+   9. malic_acid                     F = 22.5828
+  10. proanthocyanins                F = 19.9799
+  11. nonflavanoid_phenols           F = 17.9053
+  12. ash                            F = 11.5760
+  13. magnesium                      F = 7.1124
+
+SFS order of selection (mean 5-fold CV accuracy after adding):
+  1. flavanoids                     CV acc = 0.7667
+  2. alcohol                        CV acc = 0.9357
+  3. alcalinity_of_ash              CV acc = 0.9517
+  4. proanthocyanins                CV acc = 0.9597
+  5. magnesium                      CV acc = 0.9597
+  6. ash                            CV acc = 0.9680
+  7. hue                            CV acc = 0.9840
+  8. proline                        CV acc = 1.0000
+
+k = 3:
+  (B) Filter : flavanoids, od280/od315_of_diluted_wines, proline
+  (C) Wrapper: alcohol, alcalinity_of_ash, flavanoids
+  shared (1): flavanoids
+
+k = 8:
+  (B) Filter : alcohol, alcalinity_of_ash, total_phenols, flavanoids, color_intensity, hue, od280/od315_of_diluted_wines, proline
+  (C) Wrapper: alcohol, ash, alcalinity_of_ash, magnesium, flavanoids, proanthocyanins, hue, proline
+  shared (5): alcohol, alcalinity_of_ash, flavanoids, hue, proline
+

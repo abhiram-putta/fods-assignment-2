@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "variant": "V1",
+      "r1": 0.9977592845624357,
+      "r2": 0.0020575232723343616,
+      "r1_plus_r2": 0.99981680783477,
+      "top_PC1_feature": "proline",
+      "top_PC1_loading": 0.9997888458713383,
+      "knn5_test_acc": 0.7222222222222222,
+      "knn5_test_correct": 39
+    },
+    {
+      "variant": "V2",
+      "r1": 0.42712820682326363,
+      "r2": 0.18413810968213018,
+      "r1_plus_r2": 0.6112663165053938,
+      "top_PC1_feature": "flavanoids",
+      "top_PC1_loading": 0.527125657199587,
+      "knn5_test_acc": 0.9814814814814815,
+      "knn5_test_correct": 53
+    },
+    {
+      "variant": "V3",
+      "r1": 0.35730452901251764,
+      "r2": 0.1920916409490762,
+      "r1_plus_r2": 0.5493961699615938,
+      "top_PC1_feature": "flavanoids",
+      "top_PC1_loading": 0.4259690144227018,
+      "knn5_test_acc": 0.9444444444444444,
+      "knn5_test_correct": 51
+    }
+  ],
+  "top_var": [
+    "proline",
+    "magnesium",
+    "alcalinity_of_ash"
+  ],
+  "top_var_values": [
+    94906.7109231576,
+    232.0715316024128,
+    11.47127917650144
+  ],
+  "total_var": 95159.95515571277
+}
